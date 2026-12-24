@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07100f">
+<title>Dos universos, un mismo cielo</title>
+<style>
+:root{--bg:#050a0b;--ink:#f3f0e8;--muted:#a8b4ad;--green:#8fb99a;--mint:#c2d9c7;--blue:#789db8;--gold:#d8bd83;--line:rgba(210,226,214,.15)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 18% 8%,#142b27 0,transparent 34%),radial-gradient(ellipse at 84% 30%,#14233a 0,transparent 32%),#050a0b;color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 8% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 32% 61%,#d7e8db 98%,transparent),radial-gradient(1px 1px at 71% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 73%,#d7e8db 98%,transparent),radial-gradient(1px 1px at 55% 39%,#fff 98%,transparent),radial-gradient(1px 1px at 18% 84%,#fff 98%,transparent);background-size:280px 240px}
+button{font:inherit;color:inherit}.wrap{width:min(100% - 36px,980px);margin:auto}.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--green)}.hero{min-height:94svh;display:grid;place-items:center;text-align:center;padding:70px 0 54px;position:relative}.hero-inner{max-width:760px}.hero h1{font-size:clamp(42px,9vw,88px);font-weight:400;line-height:.98;letter-spacing:-.045em;margin:22px 0}.hero h1 span{display:block;color:#b7cdbd;font-style:italic}.sub{max-width:490px;margin:22px auto;color:#b8c3bd;font-size:16px;line-height:1.8}.orbital{height:220px;width:220px;margin:34px auto 26px;position:relative;border:1px solid rgba(184,211,192,.22);border-radius:50%;box-shadow:0 0 70px rgba(98,155,127,.12),inset 0 0 60px rgba(93,145,122,.08)}.orbital:before,.orbital:after{content:"";position:absolute;border:1px solid rgba(184,211,192,.17);border-radius:50%;inset:20px;transform:rotate(-28deg) scaleX(1.45)}.orbital:after{inset:50px;transform:rotate(38deg) scaleX(1.5)}.core{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;filter:drop-shadow(0 0 18px #8fb99a)}.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#d9e8d8;box-shadow:0 0 14px #c2d9c7;top:30px;left:35px}.cta{border:1px solid rgba(196,219,201,.45);background:rgba(15,30,26,.55);padding:14px 22px;border-radius:40px;letter-spacing:.08em;font:11px Arial,sans-serif;text-transform:uppercase;cursor:pointer;transition:.25s}.cta:hover{background:#c2d9c7;color:#07100f;transform:translateY(-2px)}.scroll{margin-top:32px;color:#81958a;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+section{padding:78px 0;position:relative}.section-head{text-align:center;max-width:610px;margin:0 auto 38px}.section-head h2{font-size:clamp(30px,5vw,48px);font-weight:400;margin:12px 0}.section-head p{color:var(--muted);line-height:1.75;font-size:15px}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:18px}.world{min-height:320px;border:1px solid var(--line);border-radius:22px;padding:27px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(22,43,37,.8),rgba(7,14,17,.8))}.world.k{background:linear-gradient(145deg,rgba(21,37,48,.8),rgba(8,13,17,.85))}.world:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(202,224,207,.12);border-radius:50%;right:-55px;bottom:-75px;box-shadow:0 0 0 20px rgba(202,224,207,.025),0 0 0 42px rgba(202,224,207,.02)}.world .symbol{font-size:32px;margin:12px 0 20px}.world h3{font-size:28px;font-weight:400;margin:0 0 12px}.world p{color:#b4c0b8;line-height:1.7;font-size:14px;max-width:330px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tag{font:10px Arial,sans-serif;letter-spacing:.04em;border:1px solid rgba(205,225,211,.2);border-radius:20px;padding:7px 10px;color:#c3d0c6}
+.bridge{text-align:center;padding:50px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0}.bridge .glyph{font-size:35px;color:var(--gold)}.bridge h2{font-weight:400;font-size:clamp(28px,5vw,42px);margin:16px 0}.bridge p{max-width:570px;margin:auto;color:#b7c1ba;line-height:1.8;font-size:15px}
+.constellation{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.star-card{min-height:160px;text-align:left;border:1px solid var(--line);border-radius:16px;background:rgba(12,22,23,.62);padding:20px;cursor:pointer;transition:.25s;position:relative}.star-card:hover{border-color:rgba(194,217,199,.6);transform:translateY(-3px);background:rgba(22,39,34,.85)}.star-card .num{font:10px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}.star-card .star{font-size:22px;margin:14px 0 10px;color:#d8e6d8}.star-card h3{font-weight:400;font-size:19px;margin:0 0 7px}.star-card p{font:12px/1.6 Arial,sans-serif;color:#9eada4;margin:0}.star-card:last-child{grid-column:2}
+.note{margin:30px auto 0;text-align:center;color:#8f9e95;font:11px/1.7 Arial,sans-serif;max-width:500px}
+.last{padding:90px 0 110px;text-align:center}.last .flower{font-size:40px}.last h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.1;margin:20px auto;max-width:700px}.last h2 em{color:#b7cdbd}.last p{color:#aebbb2;line-height:1.8;max-width:520px;margin:0 auto}.signature{margin-top:40px;color:#d2c49f;font-style:italic;font-size:19px}.foot{border-top:1px solid var(--line);padding:20px;text-align:center;color:#687a70;font:9px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.modal{position:fixed;inset:0;z-index:5;background:rgba(2,6,7,.82);backdrop-filter:blur(10px);display:none;place-items:center;padding:22px}.modal.show{display:grid}.panel{width:min(100%,470px);border:1px solid rgba(194,217,199,.3);border-radius:22px;background:linear-gradient(145deg,#13241f,#091114);padding:30px;box-shadow:0 20px 90px #0009;position:relative}.close{position:absolute;right:17px;top:14px;border:0;background:none;color:#b8c7bd;font-size:24px;cursor:pointer}.panel .eyebrow{margin-top:8px}.panel h3{font-size:30px;font-weight:400;margin:14px 0}.panel p{color:#b9c5bc;line-height:1.8;font-size:15px}.panel .mini{font-size:26px;margin-top:18px}
+
+.topline{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:center;gap:15px;padding:20px 12px;color:#71877a;font:9px Arial,sans-serif;letter-spacing:.2em}
+.hero{padding-top:82px}
+.world{transition:border-color .3s,transform .3s}.world:hover{border-color:rgba(194,217,199,.35);transform:translateY(-3px)}
+.star-card{overflow:hidden}.star-card:after{content:"";position:absolute;width:85px;height:85px;border:1px solid rgba(194,217,199,.08);border-radius:50%;right:-42px;bottom:-45px;box-shadow:0 0 0 12px rgba(194,217,199,.018),0 0 0 25px rgba(194,217,199,.014)}
+.star-card:focus-visible,.cta:focus-visible,.close:focus-visible{outline:2px solid #c2d9c7;outline-offset:4px}
+.star-card .star{display:inline-block;animation:twinkle 4s ease-in-out infinite}.star-card:nth-child(2n) .star{animation-delay:1s}
+@keyframes twinkle{0%,100%{opacity:.65;text-shadow:0 0 4px #d8e6d8}50%{opacity:1;text-shadow:0 0 18px #d8e6d8}}
+.signature{line-height:1.9;max-width:640px;margin:38px auto 0}
+.panel{animation:rise .24s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:650px){.worlds{grid-template-columns:1fr}.world{min-height:275px}.constellation{grid-template-columns:1fr 1fr}.star-card{min-height:150px;padding:16px}.star-card:last-child{grid-column:auto}.hero{min-height:88svh}.orbital{height:185px;width:185px}section{padding:62px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topline"><span>DOS UNIVERSOS</span><span>✧</span><span>UN MISMO CIELO</span></div>
+<header class="hero">
+ <div class="wrap hero-inner">
+  <div class="eyebrow">Una pequeña travesía entre dos mundos</div>
+  <h1>Dos universos,<span>un mismo cielo.</span></h1>
+  <p class="sub">Hay mundos que parecen distintos hasta que uno descubre las pequeñas cosas que brillan en los dos.</p>
+  <div class="orbital" aria-hidden="true"><div class="orbit-dot"></div><div class="core">✦</div></div>
+  <button class="cta" onclick="document.getElementById('universos').scrollIntoView({behavior:'smooth'})">Entrar a los universos&nbsp; ↓</button>
+  <div class="scroll">Desliza para descubrir</div>
+ </div>
+</header>
+<main>
+<section id="universos">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">01 · Dos formas de mirar el mundo</div><h2>Cada universo tiene su luz.</h2><p>Dos espacios con sus propios colores, símbolos y pequeños detalles. Ninguno necesita parecerse al otro para tener algo hermoso que mostrar.</p></div>
+  <div class="worlds">
+   <article class="world k">
+    <div class="eyebrow">Universo de Karoll</div><div class="symbol">🐈‍⬛　🌷</div>
+    <h3>Un mundo de detalles.</h3>
+    <p>Oscuridad elegante, tonos verdes y azules, flores que dicen mucho sin hablar y rincones que se sienten como hogar.</p>
+    <div class="tags"><span class="tag">Negro</span><span class="tag">Verde</span><span class="tag">Azul</span><span class="tag">Tulipanes</span><span class="tag">Piedras</span><span class="tag">El 7</span></div>
+   </article>
+   <article class="world">
+    <div class="eyebrow">Universo de Fran</div><div class="symbol">🐧　🐈‍⬛</div>
+    <h3>Un mundo de imaginación.</h3>
+    <p>Colores profundos, música para distintos momentos, criaturas que inspiran fuerza y un pequeño pingüino que guarda un lugar especial.</p>
+    <div class="tags"><span class="tag">Verde</span><span class="tag">Negro</span><span class="tag">Azul</span><span class="tag">Rojo</span><span class="tag">Música</span><span class="tag">Creatividad</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="bridge"><div class="glyph">✧</div><div class="eyebrow">02 · Lo que se encuentra</div><h2>Y aun así, hay estrellas compartidas.</h2><p>Un gato negro que podría cruzar cualquiera de los dos cielos. El verde y el azul. La fuerza de una pantera, la belleza de un leopardo. A veces una conexión empieza con algo tan sencillo como reconocer un mismo brillo.</p></div>
+ </div>
+</section>
+<section id="estrellas">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">03 · Pequeñas constelaciones</div><h2>Toca una estrella.</h2><p>Algunas fechas y símbolos guardan un significado especial. Cada estrella abre un pequeño recuerdo.</p></div>
+  <div class="constellation">
+   <button class="star-card" data-title="Un primer te amo" data-copy="El 11 de octubre quedó marcado por esas dos palabras. A veces una fecha se vuelve especial porque recuerda un instante que significó mucho." data-icon="♡"><div class="num">01 / 07 · 11 OCTUBRE</div><div class="star">✧</div><h3>Un primer te amo</h3><p>Una fecha que guarda palabras importantes.</p></button>
+   <button class="star-card" data-title="Un orgullo compartido" data-copy="El 5 de diciembre llegó una frase que Fran no olvidó: que Karoll estaba orgullosa de él. Hay palabras pequeñas que se quedan acompañándonos." data-icon="✦"><div class="num">02 / 07 · 05 DICIEMBRE</div><div class="star">✧</div><h3>Un orgullo compartido</h3><p>Una frase que se quedó brillando.</p></button>
+   <button class="star-card" data-title="El número siete" data-copy="Siete: un número con un lugar especial en este pequeño cielo. Por eso hay siete estrellas en esta constelación." data-icon="⑦"><div class="num">03 / 07 · SÍMBOLO</div><div class="star">✧</div><h3>El número siete</h3><p>Una pequeña firma escondida en el cielo.</p></button>
+   <button class="star-card" data-title="Tulipanes" data-copy="Una flor que no necesita demasiadas palabras. Su forma sencilla y elegante tiene un lugar propio en este universo." data-icon="🌷"><div class="num">04 / 07 · DETALLE</div><div class="star">✧</div><h3>Tulipanes</h3><p>Una flor que habla en silencio.</p></button>
+   <button class="star-card" data-title="Gatos negros" data-copy="Dos universos, un mismo felino: silencioso, elegante, misterioso y dueño de su propio camino." data-icon="🐈‍⬛"><div class="num">05 / 07 · CONEXIÓN</div><div class="star">✧</div><h3>Gatos negros</h3><p>Una coincidencia con mucha personalidad.</p></button>
+   <button class="star-card" data-title="Fuerza felina" data-copy="Panteras y leopardos: símbolos de fuerza, presencia y belleza salvaje que aparecen en ambos universos." data-icon="✦"><div class="num">06 / 07 · CONEXIÓN</div><div class="star">✧</div><h3>Fuerza felina</h3><p>Panteras y leopardos bajo el mismo cielo.</p></button>
+   <button class="star-card" data-title="Un mismo cielo" data-copy="No hace falta que dos mundos sean iguales. Basta con que, de vez en cuando, encuentren una estrella que ambos reconozcan." data-icon="☾"><div class="num">07 / 07 · CIERRE</div><div class="star">✧</div><h3>Un mismo cielo</h3><p>Dos historias, dos universos, un cielo inmenso.</p></button>
+  </div>
+  <p class="note">Siete estrellas. Cada una guarda un detalle. Tócalas para descubrirlas.</p>
+ </div>
+</section>
+<section class="last">
+ <div class="wrap">
+  <div class="flower">✧　🌷　✧</div>
+  <div class="eyebrow">04 · Al final del recorrido</div>
+  <h2>Dos universos no tienen que ser iguales para <em>compartir el cielo.</em></h2>
+  <p>Este pequeño lugar reúne colores, símbolos y recuerdos que merecen su propio espacio. Que cada quien conserve su universo, y que las estrellas compartidas sigan teniendo luz.</p>
+  <div class="signature">Con todo mi amor,<br>Tu Fran, tu esposo, tu novio, tu todo.<br><br>Te amo mucho mi amor, mi esposa, mi novia, mi vida, mi todo.</div>
+ </div>
+</section>
+</main>
+<footer class="foot">HECHO DE DETALLES, RECUERDOS Y ESTRELLAS · DOS UNIVERSOS, UN MISMO CIELO</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="panel"><button class="close" aria-label="Cerrar" onclick="closeModal()">×</button><div class="mini" id="modalIcon">✧</div><div class="eyebrow">Una estrella de la constelación</div><h3 id="modalTitle"></h3><p id="modalCopy"></p></div>
+</div>
+<script>
+const modal=document.getElementById('modal');
+document.querySelectorAll('.star-card').forEach(card=>card.addEventListener('click',()=>{
+ document.getElementById('modalTitle').textContent=card.dataset.title;
+ document.getElementById('modalCopy').textContent=card.dataset.copy;
+ document.getElementById('modalIcon').textContent=card.dataset.icon;
+ modal.classList.add('show');
+}));
+function closeModal(){modal.classList.remove('show')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
